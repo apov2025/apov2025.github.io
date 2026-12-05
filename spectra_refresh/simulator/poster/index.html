@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Poster Stand Refresh Simulator — Catalog by apov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 字体不阻塞页面：连不上 Google Fonts（比如在国内）时先用系统字体，模拟器照常运行 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"></noscript>
+<link rel="stylesheet" href="../app.css">
+</head>
+<body>
+<!-- 刷新模拟器：立杆海报立牌（尺寸待定，先按 60×80 cm）。有真实场景照片和商场中庭、咖啡馆两个 3D 全景。
+     整页（图库、播放条、横截面、说明）由 app.js 按下面的 DEVICE 生成，三个设备页共用：Muse 10 寸（index.html）、磁浮站机柜（maglev/）、海报立牌（poster/）。 -->
+<script>
+window.DEVICE = {
+  id: 'poster',
+  name: { en: 'Poster stand', zh: '海报立牌' },
+  maker: { en: 'Spectra 6', zh: 'Spectra 6' },
+  title: { en: 'Poster Stand Refresh Simulator', zh: '海报立牌刷新模拟器' },
+  panel: { w: 1200, h: 1600 },   // 尺寸还没确认，先按 60×80 cm 的竖屏模拟
+  views: ['screen', 'both', 'scene', 'patch', '3d'],
+  scenes: ['royal', 'cafe'],
+  look: { frame: '#17181a', mat: '#0b0b0c', matK: .012, padK: .022 },   // 2D 画框：黑色铝合金窄边框
+  about: [
+    { en: 'The screen size of the poster stand is not confirmed yet. For now it is simulated as a 60×80 cm portrait screen with 1200×1600 pixels.',
+      zh: '海报立牌的屏幕尺寸还没确认，暂时按 60×80 cm 的竖屏、1200×1600 像素模拟。' },
+    { en: 'Real scene: the simulated screen is perspective-mapped onto the poster in a real photo, as if a Spectra screen of the same size stood there. Colors are tinted by the room’s light (the poster’s white border sets the white point), with a narrow black bezel around it. The clips that held the original poster are retouched out; the screen has a metal frame and a shadow, is darkened to e-paper’s reflectance, and faintly reflects its surroundings.',
+      zh: '真实场景：把模拟屏按透视贴到一张实拍照片里的海报位置，假设那里是一块同样大小的 Spectra 屏。颜色按现场灯光着色（用照片里海报白边的颜色当白点），四周加了一圈窄黑边框。原来固定海报的夹子已经抹掉；屏幕带金属边框和投影，亮度按电子纸的反射率压暗，表面淡淡映出环境。' },
+    { en: 'The 3D scene places the stand in real places: a mall atrium and a café, both real 360° indoor panoramas (from Poly Haven, CC0). Background, lighting and reflections all come from the high-dynamic-range version of the same panorama. The screen and stand are solid models; the screen is a reflective matte surface, not a light source. The camera stays at one point so the background never distorts: drag to turn the screen, Shift + drag (or right-drag) to turn around and move the screen to another direction, scroll to zoom.',
+      zh: '3D 场景把立牌放进真实的场所：商场中庭和咖啡馆都是实拍的 360° 室内全景（来自 Poly Haven，CC0），背景、光照和反光都来自同一张全景的高动态范围版本。屏幕和支架是实体模型；屏幕是反光的哑光面，不是发光体。镜头固定在一个点上，所以背景不会变形：拖拽是转动屏幕，Shift + 拖拽（或右键拖拽）是原地转身、把屏幕换到另一个方向，滚轮是变焦。' },
+  ],
+};
+</script>
+<script src="../app.js"></script>
+<script src="../vendor/three.min.js"></script>
+<script src="../scene3d.js"></script>
+<script src="../photos.js"></script>
+</body>
+</html>

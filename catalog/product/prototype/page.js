@@ -95,10 +95,10 @@ async function loadModel(finish = selectedFinish, texture = selectedTexture) {
   setStatus('Loading 3D model…', '正在加载 3D 模型…');
   try {
     if (!viewer) {
-      const { createViewer } = await import('./viewer.js?v=appearance-3');
+      const { createViewer } = await import('./viewer.js?v=appearance-4');
       viewer = createViewer(document.querySelector('#model-canvas'));
     }
-    await viewer.load(new URL(`./models/prototype-${finish}.glb?v=profile-5`, import.meta.url).href);
+    await viewer.load(new URL(`./models/prototype-${finish}.glb?v=screen-1`, import.meta.url).href);
     selectedFinish = finish;
     selectedTexture = texture;
     viewer.setTexture(texture);

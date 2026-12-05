@@ -1,0 +1,45 @@
+/* SPDX-License-Identifier: Apache-2.0 — 离线阅读产品页 / Offline Reading product page */
+/* 页首：两个版本并排 / Top: the two editions side by side */
+.editions { margin-top: 36px; text-align: center; }
+.editions h1 { margin: 0; font-size: clamp(22px, 2.6vw, 32px); font-weight: 400; letter-spacing: -.6px; line-height: 1.25; }
+.editions h1 strong { font-weight: 600; }
+.editions h1 span { color: #777; }
+.editions-lead { max-width: 600px; margin: 12px auto 0; color: var(--prototype-muted); font-size: 14px; text-wrap: balance; }
+.edition-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 4vw, 64px); max-width: 980px; margin: 28px auto 0; }
+.edition { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.edition img { display: block; width: min(100%, 360px); height: auto; }
+.edition-note { margin: 8px 0 0; color: var(--prototype-muted); font-size: 12px; }
+.edition-note + .viewer-action { margin-top: 18px; }
+.reader-page .edition h2 { margin-top: 8px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 500; letter-spacing: -.5px; text-wrap: balance; }
+.edition-codename { margin: 4px 0 0; color: var(--prototype-muted); font-size: 12px; }
+.reader-page .edition-text { max-width: 340px; margin: 12px auto 0; font-size: 14px; text-wrap: pretty; }
+.edition .viewer-action { margin-top: auto; }
+.edition-text + .viewer-action { margin-top: 18px; }
+.editions + .spec-section { margin-top: 90px; }
+.edition a.viewer-action { display: inline-flex; align-items: center; text-decoration: none; color: inherit; }
+.spec-section dd a, .spec-sources a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .editions { margin-top: 24px; }
+  .edition-grid { gap: 12px; }
+  .reader-page .edition-text { font-size: 13px; }
+  .reader-page .edition h2 { min-height: 2.5em; font-size: 17px; letter-spacing: -.3px; }
+  .edition .viewer-action { padding-inline: 12px; }
+}
+/* 固件功能：左边是项目名，右边两栏各自居中，和上面两台设备对齐 / Features: row names on the left; two centered columns aligned with the devices above */
+.reader-page .edition-specs { display: block; max-width: 980px; margin-inline: auto; --spec-gap: clamp(16px, 4vw, 64px); --spec-label: 120px; }
+.edition-specs > h2 { text-align: center; margin: 0 0 28px; }
+.edition-specs .design-specs { position: relative; }
+.edition-specs .spec-row { grid-template-columns: var(--spec-label) repeat(2, minmax(0, 1fr)); column-gap: var(--spec-gap); align-items: baseline; }
+.edition-specs .spec-row dd { text-align: center; text-wrap: pretty; }
+.edition-specs .spec-both { grid-column: 2 / -1; }
+.edition-specs .spec-head dd { font-size: 18px; font-weight: 500; letter-spacing: -.3px; }
+.edition-specs .spec-head dd span { display: block; color: var(--prototype-muted); font-size: 12px; font-weight: 400; letter-spacing: 0; }
+/* 宽屏：项目名放在左侧留白里，两栏正好在两台设备下面 / Wide screens: row names sit in the left margin so the columns line up under the devices */
+@media (min-width: 1240px) {
+  .reader-page .edition-specs { --spec-label: clamp(48px, calc((100vw - 980px) / 2 - 48px - var(--spec-gap)), 120px); }
+  .edition-specs .design-specs { width: calc(100% + var(--spec-label) + var(--spec-gap)); left: calc(-1 * (var(--spec-label) + var(--spec-gap))); }
+}
+@media (max-width: 700px) {
+  .reader-page .edition-specs { --spec-gap: 12px; --spec-label: 64px; }
+  .edition-specs .spec-head dd { font-size: 16px; }
+}

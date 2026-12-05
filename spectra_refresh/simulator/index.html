@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Muse 10-inch Refresh Simulator — Catalog by apov</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- 字体不阻塞页面：连不上 Google Fonts（比如在国内）时先用系统字体，模拟器照常运行 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"></noscript>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<!-- 刷新模拟器：InkJoy Muse 10 寸（1200×1600，200 ppi）。只有 2D 视图。
+     整页（图库、播放条、横截面、说明）由 app.js 按下面的 DEVICE 生成，三个设备页共用：Muse 10 寸（index.html）、磁浮站机柜（maglev/）、海报立牌（poster/）。 -->
+<script>
+window.DEVICE = {
+  id: 'muse10',
+  name: { en: 'Muse 10-inch', zh: 'Muse 10-inch' },
+  maker: { en: 'InkJoy', zh: 'InkJoy' },
+  title: { en: 'Muse 10-inch Refresh Simulator', zh: 'Muse 10-inch 刷新模拟器' },
+  panel: { w: 1200, h: 1600 },                       // 10 寸 Spectra 6，200 ppi
+  views: ['screen', 'both', 'patch'],
+  about: [
+    { en: 'The simulated screen is 1200×1600 pixels, the same as the Spectra 6 panel in the InkJoy Muse 10-inch (10 inches, 200 ppi).',
+      zh: '模拟屏是 1200×1600 像素，和 InkJoy Muse 10 寸的 Spectra 6 屏一致（10 寸，200 ppi）。' },
+  ],
+};
+</script>
+<script src="app.js"></script>
+<script src="photos.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+/* SPDX-License-Identifier: Apache-2.0 — 设备页面里的「离线阅读」固件模拟器 / Offline Reading simulator on device pages */
+.reader-sim { text-align: center; }
+.reader-sim-heading { display: block; text-align: center; }
+.reader-sim-heading p { margin: 10px auto 0; }
+/* 比例和 Paper S3 页一致 / Same proportions as the Paper S3 page */
+.reader-sim .reader-sim-stage { height: 650px; }
+.reader-sim-canvas { position: absolute; inset: 0; }
+.reader-sim-canvas canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.reader-sim-canvas canvas:focus:not(:focus-visible) { outline: none; }
+.reader-sim-stage:not([data-state="ready"]):not([data-state="loading"]) .reader-sim-canvas { visibility: hidden; }
+.reader-sim-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; mix-blend-mode: multiply; }
+.reader-sim-stage[data-state="ready"] .reader-sim-poster, .reader-sim-stage[data-state="loading"] .reader-sim-poster { display: none; }
+.reader-sim-start { z-index: 2; }
+.reader-sim-start[hidden] { display: none; }
+.reader-sim-tools { z-index: 2; pointer-events: none; display: flex; justify-content: space-between; align-items: center; }
+.reader-sim-tools button { pointer-events: auto; min-height: 40px; }
+.reader-sim-stage:not([data-state="ready"]) .reader-sim-tools { visibility: hidden; }
+:is(.reader-sim, .viewer-fullscreen-dialog) .refresh-info { font-size: 11px; color: #646b70; font-variant-numeric: tabular-nums; white-space: nowrap; }
+:is(.reader-sim, .viewer-fullscreen-dialog) .viewer-status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 2; max-width: 80%; margin: 0; color: #424b50; font-size: 13px; }
+:is(.reader-sim, .viewer-fullscreen-dialog) .viewer-status:empty { display: none; }
+:is(.reader-sim, .viewer-fullscreen-dialog) .sim-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin: 18px auto 0; }
+.reader-sim-stage:not([data-state="ready"]) > .viewer-fullscreen-toggle { display: none; }
+:is(.reader-sim, .viewer-fullscreen-dialog) .sim-actions[hidden] { display: none; }
+:is(.reader-sim, .viewer-fullscreen-dialog) .sim-actions .viewer-action { min-height: 40px; }
+:is(.reader-sim, .viewer-fullscreen-dialog) .realtime { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+:is(.reader-sim, .viewer-fullscreen-dialog) .realtime input { width: 16px; height: 16px; margin: 0; accent-color: #384839; }
+/* 标题紧跟机身，按钮在标题下，说明是居中的小字 / Title right under the stage, buttons below it, notes as small centered text */
+.apov-custom-page .reader-sim-notes { max-width: 640px; margin: 18px auto 0; text-align: center; }
+.reader-sim-notes p { margin: 8px 0 0; font-size: 12px; line-height: 1.7; color: #646b70; text-wrap: pretty; }
+.reader-sim-notes a { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 700px) {
+  .reader-sim .reader-sim-stage { height: 520px; }
+  :is(.reader-sim, .viewer-fullscreen-dialog) .refresh-info { display: none; }
+  :is(.reader-sim, .viewer-fullscreen-dialog) .sim-actions .viewer-action { min-height: 44px; }
+}
+/* 全屏：机身占满可用面积，控制按钮收在底部面板里 / Full screen: the device fills the space; controls sit in the bottom sheet */
+.viewer-fullscreen-compact .reader-sim-canvas { top: 48px; bottom: 4px; }
+.viewer-fullscreen-compact .sim-actions { margin-top: 0; gap: 8px; }
+.viewer-fullscreen-compact .sim-actions .viewer-action { min-height: 44px; }
+@media (orientation: landscape) and (max-height: 500px) {
+  .viewer-fullscreen-compact .reader-sim-canvas { top: 40px; }
+}

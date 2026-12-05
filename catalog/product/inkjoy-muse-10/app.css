@@ -1,0 +1,141 @@
+/* 三个设备页（Muse 10 寸、磁浮站机柜、海报立牌）共用的样式。配色和字体照 apov.sg/catalog。
+   和设备有关的尺寸由 app.js 按 window.DEVICE 写进 :root 的变量：--aspect（屏幕宽/高）、--hk、--wk（画框的高、宽系数）、
+   --matk、--padk（衬纸和外框占屏宽的比例）、--frame、--mat（外框和衬纸的颜色） */
+/* 配色和字体照 apov.sg/catalog：白底、近黑文字、灰色说明、细分隔线、圆角药丸按钮 */
+:root {
+  --bg: #fff; --panel: #fff; --ink: #171717; --muted: #646b70;
+  --line: #e4e7e9; --accent: #171717; --mat: #eceeea; --frame: #17171a;
+  --aspect: .75; --hk: 1.52; --wk: .84; --matk: .088; --padk: 0;   /* 默认是 3:4 竖屏、黑框浅色衬纸；app.js 按设备改写 */
+  --stage: #edf0f2; --soft: #f3f5f5; --pill: #aeb7bd; --focus: #526449; --hdr: 56px;
+  --font: "Inter Variable", Inter, -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; overflow: hidden; background: var(--bg); color: var(--ink);
+  font: 13px/1.45 var(--font); -webkit-font-smoothing: antialiased; font-synthesis: none; }
+::selection { background: #e4ebdc; }
+a { color: inherit; text-decoration: none; }
+
+/* 顶栏：apov 目录的站名、语言切换、关闭（回到目录） */
+.site-header { height: var(--hdr); display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 0 20px; border-bottom: 1px solid var(--line); }
+.site-title { font-size: 20px; font-weight: 450; letter-spacing: -.7px; line-height: 1.2; white-space: nowrap; }
+.site-title strong { color: #000; font-weight: 700; }
+.site-title span { color: #777; font-weight: 400; }
+.header-actions { display: flex; align-items: center; gap: 18px; }
+.language-switch { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; line-height: 18px; color: var(--muted); white-space: nowrap; }
+.language-switch button { padding: 0; border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+.language-switch button[aria-pressed="true"] { font-weight: 700; color: var(--ink); }
+.language-switch button:hover { color: var(--ink); }
+.close-button { font-size: 18px; line-height: 1; padding: 4px; color: var(--ink); }
+
+main { height: calc(100vh - var(--hdr)); display: grid; grid-template-columns: 256px minmax(0, 1fr) minmax(340px, 440px); }
+.col { min-height: 0; min-width: 0; padding: 14px 16px; overflow: auto; }
+.library { border-right: 1px solid var(--line); }
+.inspector { border-left: 1px solid var(--line); }
+.center { display: flex; flex-direction: column; overflow: hidden; }
+h1 { font-size: 17px; margin: 0 0 2px; font-weight: 400; letter-spacing: -.3px; line-height: 1.4; }
+h1 strong { font-weight: 600; }
+.sub { color: var(--muted); margin: 0 0 4px; font-size: 12px; }
+/* 产品信息：价格和购买链接，放在顶栏（产品页才有，见 window.DEVICE.product） */
+.buy { display: flex; align-items: center; gap: 10px; margin: 0 8px 0 0; }
+.buy .price { font-size: 14px; }
+.buy-link { display: inline-flex; align-items: center; gap: 4px; padding: 3px 11px; border-radius: 30px; background: var(--ink); color: #fff; font-size: 12px; }
+.buy-link:hover { background: #333; }
+h2 { font-size: 12px; color: var(--muted); font-weight: 500; margin: 14px 0 6px; }
+.library h2 { margin: 6px 0 4px; }    /* 收紧一点：常见笔记本（1080p、125% 缩放，视口约 730 高）左栏也不用滚动 */
+.library .thumbs { gap: 5px; }
+.inspector h2:first-child { margin-top: 0; }
+
+/* 屏幕：按可用高度和宽度自动缩放 */
+.stage { flex: 1; min-height: 0; container-type: size; display: flex; align-items: center; justify-content: center; }
+.pair { --cw: min(calc((100cqh - 16px) / var(--hk)), calc((100cqw - 16px) * var(--wk))); display: flex; gap: 24px; align-items: flex-end; }
+.stage.two .pair { --cw: min(calc((100cqh - 44px) / var(--hk)), calc((100cqw - 56px) / 2 * var(--wk))); }   /* 两个画框并排 */
+.unit { margin: 0; }
+.unit figcaption { display: none; font-size: 12px; color: var(--muted); margin: 0 0 6px; text-align: center; }
+#origUnit, #sceneUnit, #three { display: none; }
+.stage.three .unit { display: none; }
+.stage.three .pair { width: 100%; height: 100%; }
+.stage.three #three { display: block; width: 100%; height: 100%; border-radius: 4px; cursor: grab; touch-action: none; background: var(--stage); }
+.stage.three #three:active { cursor: grabbing; }
+.seg[hidden] { display: none; }
+.pu { display: none; }
+.stage.patch .unit { display: none; }
+.stage.patch .pu { display: block; }
+.stage.patch .unit figcaption { display: block; }
+.stage.patch .pair { --ps: min(calc(100cqh - 44px), calc((100cqw - 40px) / 2)); align-items: flex-start; }
+.pu canvas { display: block; width: var(--ps); height: var(--ps); image-rendering: pixelated; border: 1px solid var(--line); border-radius: 3px; }
+.stage.scene #simUnit, .stage.scene #origUnit { display: none; }
+.stage.scene #sceneUnit { display: block; }
+#scene { display: block; width: min(100cqw, calc(100cqh * 0.75)); height: auto; aspect-ratio: 3 / 4; border-radius: 3px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.25); }
+.stage.two #origUnit, .stage.two .unit figcaption { display: block; }
+.frame { background: var(--frame); padding: max(6px, calc(var(--cw) * var(--padk))); border-radius: 2px;
+  box-shadow: 0 12px 30px rgba(0,0,0,.28), 0 2px 6px rgba(0,0,0,.2); }
+.mat { background: var(--mat); padding: calc(var(--cw) * var(--matk)); position: relative; }
+.mat canvas { display: block; width: var(--cw); height: calc(var(--cw) / var(--aspect)); box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
+canvas#screen { cursor: crosshair; touch-action: none; }
+#mark { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%;
+  border: 2px solid #fff; box-shadow: 0 0 0 1.5px #000, inset 0 0 0 1.5px #000; pointer-events: none; }
+
+/* 播放条 */
+.transport { flex: none; padding-top: 10px; max-width: 640px; width: 100%; margin: 0 auto; }
+.line { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.phase { font-size: 14px; font-weight: 600; }
+.clock { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; }
+.bar { position: relative; height: 10px; border-radius: 3px; overflow: hidden; display: flex; margin: 6px 0 2px; }
+.bar i { display: block; height: 100%; }
+.bar .head { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+input[type=range] { width: 100%; margin: 2px 0; accent-color: var(--accent); }
+.legend { display: flex; flex-wrap: wrap; gap: 2px 10px; font-size: 11px; color: var(--muted); }
+.legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px;
+  background: var(--c); margin-right: 4px; }
+/* 按钮：播放、重播是黑色药丸；选项是一排独立的药丸，选中的带灰边和浅灰底（同 apov 的选项按钮） */
+select, .btn { font: inherit; font-size: 12px; color: #fff; background: var(--ink); border: 1px solid var(--ink);
+  border-radius: 24px; padding: 4px 14px; }
+.btn { cursor: pointer; }
+.btn:hover { background: #353535; border-color: #353535; }
+.thumbs button:hover { filter: brightness(1.06); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+label, .lbl { color: var(--muted); font-size: 12px; }
+.seg { display: inline-flex; flex-wrap: wrap; gap: 2px; }
+.seg button { font: inherit; font-size: 12px; color: var(--ink); background: none; border: 1px solid transparent;
+  border-radius: 24px; padding: 3px 10px; cursor: pointer; white-space: nowrap; }
+.seg.off { opacity: .4; pointer-events: none; }
+.seg button:hover { background: var(--soft); }
+.seg button[aria-checked="true"] { border-color: var(--pill); background: var(--soft); }
+
+/* 图库 */
+.thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.thumbs button { padding: 0; border: 2px solid transparent; background: none; cursor: pointer; border-radius: 4px; overflow: hidden; }
+.thumbs button.current { border-color: var(--ink); }
+.thumbs canvas { display: block; width: 100%; height: auto; }
+.thumbs .add { aspect-ratio: var(--aspect); border: 1.5px dashed var(--line); color: var(--muted); font-size: 18px;
+  display: grid; place-items: center; }
+
+/* 横截面与波形 */
+.info { font-size: 12px; margin: 0 0 6px; }
+.cap { font-size: 11px; line-height: 1.4; color: var(--muted); margin: 5px 0 0; }
+.cap b { color: var(--ink); font-weight: 600; }
+.inspector canvas { display: block; width: 100%; height: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; }
+.xwrap { display: grid; grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 0 12px; }
+.xlabels { position: relative; font-size: 11px; line-height: 1.35; color: var(--muted); }
+.xlabels p { position: absolute; left: 0; right: 0; margin: 0; transform: translateY(-50%); padding-left: 14px; }
+.xlabels p::before { content: ""; position: absolute; left: 0; top: 50%; width: 9px; border-top: 1px solid var(--muted); }
+.xlabels b { color: var(--ink); font-weight: 600; }
+.dots { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11px; color: var(--muted); margin: 6px 0 8px; }
+.dots span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--c); border: 1px solid rgba(0,0,0,.4); margin-right: 4px; vertical-align: -1px; }
+.settings { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 10px; align-items: center; }
+.settings .val { display: flex; gap: 8px; align-items: center; }
+details.about { margin-top: 10px; font-size: 12px; color: var(--muted); }
+details.about summary { cursor: pointer; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+details.about p { margin: 6px 0 0; }
+
+@media (max-width: 900px) {   /* 窄屏退回上下排列 */
+  body { overflow: auto; } html, body { height: auto; }
+  .site-header { padding: 0 16px; } .site-title { font-size: 18px; }
+  main { display: block; height: auto; }
+  .col { overflow: visible; border: 0; }
+  .stage { height: 70vh; flex: none; }
+}

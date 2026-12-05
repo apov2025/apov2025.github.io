@@ -1,5 +1,6 @@
 // Move the live viewer and its original controls together; keep model state and listeners.
-export function initViewerFullscreen(stage = document.querySelector('#viewer'), controlSelector = '.game-colorways, .customization-actions, #customization-panel', {compactControls=false} = {}) {
+export function initViewerFullscreen(stage = document.querySelector('#viewer'), controlSelector = '.game-colorways, .customization-actions, #customization-panel', {compactControls=false, hint:hintText, controlsLabel} = {}) {
+  // hint(zh) 和 controlsLabel(zh, open) 可选，用来换掉默认文字。/ Optional hint(zh) and controlsLabel(zh, open) replace the default text.
   if (!stage) return;
   if (!document.querySelector('link[data-viewer-fullscreen]')) {
     const style = document.createElement('link');
@@ -27,7 +28,7 @@ export function initViewerFullscreen(stage = document.querySelector('#viewer'), 
     frame.classList.add('viewer-fullscreen-compact');
     bar=document.createElement('div');bar.className='viewer-fullscreen-bar';
     controlsToggle=document.createElement('button');controlsToggle.type='button';controlsToggle.className='viewer-controls-toggle';
-    content.className='viewer-fullscreen-controls';content.id='papers3-fullscreen-controls';content.hidden=true;
+    content.className='viewer-fullscreen-controls';content.id=`${stage.id||'viewer'}-fullscreen-controls`;content.hidden=true;
     controlsToggle.setAttribute('aria-controls',content.id);controlsToggle.setAttribute('aria-expanded','false');
     controlsToggle.addEventListener('click',()=>{content.hidden=!content.hidden;translate();});
     bar.append(controlsToggle);settings.append(bar,content);
@@ -50,10 +51,10 @@ export function initViewerFullscreen(stage = document.querySelector('#viewer'), 
     button.querySelector('span').textContent = label;
     button.setAttribute('aria-label', label);
     button.setAttribute('aria-expanded', String(active));
-    if(controlsToggle){controlsToggle.textContent=zh?(content.hidden?'控制与配色':'收起控制'):(content.hidden?'Controls & colors':'Hide controls');controlsToggle.setAttribute('aria-expanded',String(!content.hidden));}
+    if(controlsToggle){controlsToggle.textContent=controlsLabel?controlsLabel(zh,!content.hidden):zh?(content.hidden?'控制与配色':'收起控制'):(content.hidden?'Controls & colors':'Hide controls');controlsToggle.setAttribute('aria-expanded',String(!content.hidden));}
     const firmware=stage.dataset.interactionMode === 'firmware';
     dialog.setAttribute('aria-label', firmware ? (zh ? '全屏固件模拟' : 'Full screen firmware simulator') : (zh ? '全屏交互模型' : 'Full screen interactive model'));
-    hint.textContent = stage.dataset.screenOrbit === 'true'
+    hint.textContent = hintText ? hintText(zh) : stage.dataset.screenOrbit === 'true'
       ? (zh ? '屏幕内操作 · 屏幕外拖动旋转 · 双指或滚轮缩放' : 'Touch the screen · Drag outside to rotate · Pinch or scroll to zoom')
       : stage.dataset.fixedOrientation === 'true'
       ? (zh ? '点击屏幕操作 · 使用 + / − 缩放 · 转动设备切换方向' : 'Touch the screen · Use + / − to zoom · Rotate to change orientation')

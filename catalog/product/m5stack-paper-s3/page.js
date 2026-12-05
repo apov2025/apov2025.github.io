@@ -1,6 +1,6 @@
 import {initViewerFullscreen} from '../../assets/viewer-fullscreen.js?v=compact-1';
 import {generateHarmoniousLook} from '../pkd/color-harmony.js';
-import {createPaperViewer} from './viewer.js?v=hook-screws-1';
+import {createPaperViewer} from './viewer.js?v=screen-1';
 const $=selector=>document.querySelector(selector);
 const translations=[...document.querySelectorAll('[data-zh]')].map(el=>({el,en:el.textContent,zh:el.dataset.zh}));
 let language='en',viewer,runtime,runtimePromise,busy=false,mode='firmware',frameCount=0,serial='',actionError=null,lastState={status:'idle'};
@@ -88,6 +88,7 @@ initViewerFullscreen(stage,'.customization-actions, #customization-panel, #firmw
 renderLanguage();
 try {
   viewer=await createPaperViewer($('#model-canvas'),{onPower:()=>run(async()=>{viewer?.release();if(!runtime?.state.firmware){await (await getRuntime()).bootDefault();}else await runtime.reset();}),onHookChange:visible=>{$('#hook-visible').checked=visible;},onTouch:point=>{if(!busy&&runtime&&['running','paused'].includes(runtime.state.status))runtime.touch(point).catch(()=>{});}});
+  viewer.setLook({Case:$('#shell-color').value,Front:$('#front-color').value,Buttons:$('#button-color').value});
   viewer.setMode('firmware');viewer.setLanguage(language);stage.dataset.viewerState='ready';$('#viewer-poster').hidden=true;
   for(const selector of ['#firmware-mode','#reset-view','#rotate-device','#zoom-in','#zoom-out','#random-colorway','#shell-color','#front-color','#button-color','#hook-visible'])$(selector).disabled=false;
 } catch(error){stage.dataset.viewerState='error';}

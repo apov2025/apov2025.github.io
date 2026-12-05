@@ -221,6 +221,14 @@ export function createViewer(container) {
       render();
     },
     setView,
+    capturePose({ direction = [.32, .13, 1], distance = .36, background = '#edf0f2' } = {}) {
+      scene.background.set(background);
+      controls.target.set(0, 0, 0);
+      camera.position.set(...direction).normalize().multiplyScalar(distance);
+      controls.update();
+      render();
+      return renderer.domElement;
+    },
     dispose() {
       autoRotate = false;
       cancelAnimationFrame(frame);

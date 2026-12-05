@@ -11,7 +11,7 @@ export async function createPaperViewer(container,{onTouch=()=>{},onPower=()=>{}
   scene.environment=env.texture;scene.environmentIntensity=.7;room.dispose();pmrem.dispose();
   scene.add(new HemisphereLight(0xffffff,0xb5bdc3,.6));const light=new DirectionalLight(0xffffff,.4);light.position.set(-1,2,3);scene.add(light);
   const screen=document.createElement('canvas');screen.width=540;screen.height=960;
-  const ctx=screen.getContext('2d',{alpha:false});ctx.fillStyle='#e1e3dc';ctx.fillRect(0,0,540,960);
+  const ctx=screen.getContext('2d',{alpha:false});ctx.fillStyle='#ffffff';ctx.fillRect(0,0,540,960);
   const texture=new CanvasTexture(screen);texture.flipY=false;texture.colorSpace=SRGBColorSpace;
   let model,labelTexture,mode='firmware',pointer=null,hardware=null,disposed=false,rotation=0,language='en';
   const mounts=[-1,1].map(side=>{const button=document.createElement('button');button.type='button';button.hidden=true;button.className='papers3-hook-mount';button.addEventListener('click',()=>setHook(true));container.append(button);return {button,side};});
@@ -169,12 +169,12 @@ export async function createPaperViewer(container,{onTouch=()=>{},onPower=()=>{}
     const labelImage=new Image();labelImage.src=new URL('./media/virtual-paper-s3-label.svg',import.meta.url).href;await labelImage.decode();
     const labelCanvas=document.createElement('canvas');labelCanvas.width=1080;labelCanvas.height=1520;labelCanvas.getContext('2d').drawImage(labelImage,0,0,1080,1520);
     labelTexture=new CanvasTexture(labelCanvas);labelTexture.flipY=false;labelTexture.colorSpace=SRGBColorSpace;labelTexture.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());
-    model.traverse(o=>{for(const m of o.material?[].concat(o.material):[]){(materials[m.name]??=[]).push(m);if(o.name==='Screen'){m.color.set('#000000');m.emissive.set('#ffffff');m.emissiveMap=texture;m.emissiveIntensity=1;m.toneMapped=false;m.needsUpdate=true;}}});
+    model.traverse(o=>{for(const m of o.material?[].concat(o.material):[]){(materials[m.name]??=[]).push(m);if(o.name==='Screen'){m.color.set('#000000');m.emissive.set('#d8d8d8');m.emissiveMap=texture;m.emissiveIntensity=1;m.toneMapped=false;m.needsUpdate=true;}}});
     model.getObjectByName('RearLabel').material.map=labelTexture;
     for(const name of ['PowerButton','HookScrew_L','HookScrew_R'])model.getObjectByName(name).geometry.computeBoundingBox();
     scene.add(model);setView();
   } catch(error){dispose();throw error;}
-  return {setMode,setView,setLook,setFrame,clear(){ctx.fillStyle='#e1e3dc';ctx.fillRect(0,0,540,960);texture.needsUpdate=true;render();},zoom,dispose,screenBounds,screenPoint,release,
+  return {setBackground(color){scene.background=new Color(color);render();},setMode,setView,setLook,setFrame,clear(){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,540,960);texture.needsUpdate=true;render();},zoom,dispose,screenBounds,screenPoint,release,
     setHook,
     partPoint(name){const part=model.getObjectByName(name),p=part.geometry.boundingBox.getCenter(new Vector3());return projectLocal(p);},
     rotateDevice(){release();rotation=(rotation+1)%4;model.rotation.z=rotation*Math.PI/2;model.updateMatrixWorld(true);setView();},

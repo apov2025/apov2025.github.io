@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <title>Virtual Paper S3 — Catalog by apov</title>
+  <title>Paper S3 — Catalog by apov</title>
   <meta name="description" content="Explore PaperS3 in 3D, run its firmware, or load your own firmware into a virtual device.">
   <link rel="canonical" href="https://apov.sg/catalog/product/m5stack-paper-s3/">
   <link rel="icon" href="/catalog/favicon.svg">
-  <link rel="stylesheet" href="/catalog/assets/index-CuUu9no1.css?v=pkd-visible-5">
+  <link rel="stylesheet" href="/catalog/assets/index-CuUu9no1.css?v=title-1">
   <link rel="stylesheet" href="../prototype/style.css?v=button-align-1">
   <link rel="stylesheet" href="/catalog/assets/apov-custom.css">
   <link rel="stylesheet" href="./style.css?v=hook-screws-1">
   <script defer src="https://cloud.umami.is/script.js" data-website-id="2a4f1c7c-1ed3-4780-81dc-a93d8bd3355a" data-domains="apov.sg"></script>
-  <script type="module" src="./page.js?v=hook-screws-1"></script>
+  <script type="module" src="./page.js?v=screen-1"></script>
 </head>
 <body>
   <a class="skip-link" href="#product" data-zh="跳转到产品">Skip to product</a>
@@ -24,7 +24,7 @@
   <main id="product" class="prototype-page apov-custom-page papers3-page">
     <section id="explore" class="explore section-space" aria-label="PaperS3">
       <div id="viewer" class="viewer" data-screen-orbit="true" data-interaction-mode="firmware" data-viewer-state="loading" data-frames="0">
-        <img id="viewer-poster" src="/catalog/images/papers3-front.png" width="1200" height="900" alt="M5Stack PaperS3">
+        <img id="viewer-poster" src="./media/viewer.webp?v=card-3" width="1200" height="650" alt="Paper S3">
         <div id="model-canvas"></div>
         <div class="single-view-tools">
           <div role="group" aria-label="View mode"><button id="firmware-mode" type="button" aria-pressed="true" disabled data-zh="固件交互">Firmware</button></div>
@@ -32,7 +32,7 @@
         </div>
         <p id="viewer-status" class="viewer-status" role="status"></p>
       </div>
-      <div class="product-intro"><h1><strong data-zh="虚拟 Paper S3">Virtual Paper S3</strong> <span data-zh="（概念产品）">(concept)</span></h1></div>
+      <div class="product-intro"><h1><strong data-zh="Paper S3">Paper S3</strong> <span data-zh="M5Stack（2024）">M5Stack (2024)</span></h1></div>
       <div id="firmware-controls" class="firmware-controls">
         <div class="firmware-actions">
           <button id="boot-firmware" class="random-colorway" type="button" data-zh="EDCBook">EDCBook</button>
@@ -52,9 +52,9 @@
         <button id="design-own" class="viewer-action" type="button" aria-expanded="false" aria-controls="customization-panel" data-zh="自己设计">Design my own</button>
       </div>
       <div id="customization-panel" class="color-controls" hidden>
-        <label><span data-zh="外壳">Case</span><input id="shell-color" type="color" value="#b8bcba" disabled></label>
-        <label><span data-zh="前面板">Front</span><input id="front-color" type="color" value="#c5c7c6" disabled></label>
-        <label><span data-zh="按键">Button</span><input id="button-color" type="color" value="#7d8785" disabled></label>
+        <label><span data-zh="外壳">Case</span><input id="shell-color" type="color" value="#d8643c" disabled></label>
+        <label><span data-zh="前面板">Front</span><input id="front-color" type="color" value="#f1ece3" disabled></label>
+        <label><span data-zh="按键">Button</span><input id="button-color" type="color" value="#2e3b3a" disabled></label>
         <label class="hook-option"><input id="hook-visible" type="checkbox" checked disabled><span data-zh="吊环">Loop</span></label>
       </div>
       <details id="firmware-details" class="firmware-details"><summary data-zh="串口输出">Serial output</summary><pre id="serial-output" tabindex="0" aria-label="Serial output"></pre></details>

@@ -4,17 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <title>Read/0 &#x27;Pico&#x27; — Catalog by apov</title>
+  <title>Read Pico — Catalog by apov</title>
   <meta name="description" content="A slim e-paper device for reading and custom display projects.">
-  <meta property="og:title" content="Read/0 &#x27;Pico&#x27;">
+  <meta property="og:title" content="Read Pico">
   <meta property="og:image" content="https://apov.sg/catalog/product/mindreset-read-pico/media/card.webp">
   <link rel="canonical" href="https://apov.sg/catalog/product/mindreset-read-pico/">
   <link rel="icon" href="/catalog/favicon.svg">
-  <link rel="stylesheet" href="/catalog/assets/index-CuUu9no1.css?v=pkd-visible-5">
+  <link rel="stylesheet" href="/catalog/assets/index-CuUu9no1.css?v=title-1">
   <link rel="stylesheet" href="/catalog/product/prototype/style.css?v=developer-3">
   <link rel="stylesheet" href="/catalog/assets/apov-custom.css?v=specs-1">
-  <script defer src="https://cloud.umami.is/script.js" data-website-id="2a4f1c7c-1ed3-4780-81dc-a93d8bd3355a" data-domains="apov.sg"></script>
-  <script type="module" src="/catalog/assets/apov-custom-page.js?v=devices-2"></script>
+  <link rel="stylesheet" href="/catalog/product/offline-reading/sim.css?v=4">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="2a4f1c7c-1ed3-4780-81dc-a93d8bd3355a" data-domains="apov.sg" crossorigin="anonymous"></script>
+  <script type="module" src="/catalog/product/offline-reading/embed.js?v=9"></script>
+  <script type="module" src="/catalog/product/offline-reading/lang.js?v=1"></script>
 </head>
 <body data-device="mindreset-read-pico">
   <a class="skip-link" href="#product" data-zh="跳转到产品">Skip to product</a>
@@ -25,38 +27,30 @@
     </div>
   </header>
   <main id="product" class="prototype-page apov-custom-page">
-    <section id="explore" class="explore section-space" aria-label="Interactive 3D model">
-      <div id="viewer" class="viewer" data-viewer-state="idle">
-        <img id="viewer-poster" src="./media/viewer.webp" width="1200" height="900" alt="Read/0 &#x27;Pico&#x27;">
-        <div id="model-canvas"></div>
-        <div class="single-view-tools">
-          <div><button type="button" data-view="front" data-model-control disabled data-zh="正面">Front</button><button type="button" data-view="back" data-model-control disabled data-zh="背面">Back</button><button type="button" data-view="side" data-model-control disabled data-zh="侧面">Side</button></div>
-          <button id="auto-rotate" type="button" aria-pressed="false" data-model-control disabled data-zh="自动旋转">Auto rotate</button>
+    <section id="try-firmware" class="explore section-space reader-sim" data-reader-sim="pico" aria-label="Offline Reading firmware simulator" data-zh-aria-label="离线阅读固件模拟器">
+      <div class="viewer reader-sim-stage" data-state="idle">
+        <img class="reader-sim-poster" src="/catalog/product/offline-reading/media/pico-library.webp?v=2" width="840" height="1200" alt="Read Pico running Offline Reading, showing the library" data-zh-alt="运行离线阅读的小纸，屏幕上是书库">
+        <div class="reader-sim-canvas"></div>
+        <div class="single-view-tools reader-sim-tools">
+          <div><button type="button" data-sim-view="front" data-zh="正面">Front</button><button type="button" data-sim-view="angle" data-zh="斜侧">Angle</button><button type="button" data-sim-view="side" data-zh="侧面">Side</button><button type="button" data-sim-view="back" data-zh="背面">Back</button></div>
+          <span class="refresh-info" aria-live="off"></span>
         </div>
-        <button class="load-model" id="load-model" type="button" aria-describedby="viewer-status" hidden data-zh="重试加载 3D 模型">Retry loading 3D model</button>
-        <p id="viewer-status" class="viewer-status" role="status" aria-live="polite"></p>
+        <button type="button" class="load-model reader-sim-start" data-zh="试用离线阅读固件（约 9 MB）">Try the Offline Reading firmware (about 9 MB)</button>
+        <p class="viewer-status reader-sim-status" role="status" aria-live="polite"></p>
       </div>
-      <div class="product-intro">
-        <h1><strong>Read/0 &#x27;Pico&#x27;</strong> <span data-zh="思维重置">MindReset</span></h1>
+      <div class="product-intro reader-sim-intro">
+        <h1><strong data-zh="小纸">Read Pico</strong> <span data-zh="思维重置">MindReset</span></h1>
         <p data-zh="轻薄电子纸设备，适合阅读与自定义显示项目。">A slim e-paper device for reading and custom display projects.</p>
-        <div class="concept-note"><p data-zh="颜色仅供可视化预览，不代表在售配色。">Colors are visualizations, not available stock options.</p></div>
       </div>
-      <div class="customization-actions">
-        <button id="random-colorway" class="random-colorway" type="button" data-model-control disabled data-zh="随机搭配">Randomize</button>
-        <button id="design-own" class="viewer-action" type="button" aria-expanded="false" aria-controls="customization-panel" data-zh="自己设计">Design my own</button>
+      <div class="sim-actions" hidden>
+        <button type="button" class="viewer-action sim-restart" data-zh="重启">Restart</button>
+        <button type="button" class="viewer-action sim-card">Remove TF card</button>
+        <label class="viewer-action realtime"><input type="checkbox"> <span data-zh="真实刷新速度">Real refresh speed</span></label>
+        <button type="button" class="viewer-action sim-reset" data-zh="恢复初始内容">Reset storage</button>
       </div>
-      <div class="texture-options shell-material-options" role="group" aria-label="Shell material">
-        <button type="button" data-shell-material="original" aria-pressed="true" data-model-control disabled data-zh="原材质 · 铝框与玻璃">Original · aluminum & glass</button>
-        <button type="button" data-shell-material="polycarbonate" aria-pressed="false" data-model-control disabled data-zh="聚碳酸酯外壳">Polycarbonate shell</button>
+      <div class="reader-sim-notes">
+        <p><a href="/catalog/product/offline-reading/" data-zh="关于离线阅读固件">About the Offline Reading firmware</a></p>
       </div>
-      <div id="customization-panel" class="color-controls" hidden><label><span data-zh="中框">Frame</span><input type="color" data-color-part="caseColor" value="#a6a6a3" data-model-control disabled></label>
-<label><span data-zh="前面板">Front panel</span><input type="color" data-color-part="frontColor" value="#ededeb" data-model-control disabled></label>
-<label><span data-zh="实体侧键">Side buttons</span><input type="color" data-color-part="buttonColor" value="#41454c" data-model-control disabled></label>
-<label><span data-zh="后面板">Rear panel</span><input type="color" data-color-part="backColor" value="#ededeb" data-model-control disabled></label>
-<label><span data-zh="左横线">Left touch line</span><input type="color" data-color-part="touchLeftColor" value="#a3acab" data-model-control disabled></label>
-<label><span data-zh="中间圆环">Center touch ring</span><input type="color" data-color-part="touchCenterColor" value="#a3acab" data-model-control disabled></label>
-<label><span data-zh="右横线">Right touch line</span><input type="color" data-color-part="touchRightColor" value="#a3acab" data-model-control disabled></label></div>
-      <noscript><p>Enable JavaScript for interactive 3D viewing. / 启用 JavaScript 以交互查看 3D 模型。</p></noscript>
     </section>
     <section id="specifications" class="spec-section section-space" aria-labelledby="spec-title">
       <div class="spec-intro"><h2 id="spec-title" data-zh="原机规格与材质">Original specifications & materials</h2></div>

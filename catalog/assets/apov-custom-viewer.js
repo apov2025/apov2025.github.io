@@ -84,7 +84,7 @@ export async function createViewer(container,{kind,url,onState=()=>{}}){
   if(paper)root.traverse(o=>{if(o.name==='PaperMono_front_cover')o.material=o.material.clone();});
   root.traverse(o=>{for(const m of o.material?[].concat(o.material):[]){
    if(layered){const target={Case:body,Rim:body,Front:front,Buttons:buttons,Back:back,TouchLeft:touchParts.touchLeftColor,TouchCenter:touchParts.touchCenterColor,TouchRight:touchParts.touchRightColor}[m.name];target?.add(m);if(game&&m.name==='Wordmark')ink.add(m);}
-   else if(paper){({PaperMono_chassis:body,PaperMono_front_cover:front,PaperMono_black_NFC_panel:back}[o.name])?.add(m);}
+   else if(paper){({PaperMono_chassis:body,PaperMono_front_cover:front}[o.name])?.add(m);}
    else {if(/polycarbonate/i.test(m.name))body.add(m);if(/^Front plate/.test(m.name))front.add(m);if(/^Side buttons/.test(m.name))buttons.add(m);}
   }});
   if(paper){const label=root.getObjectByName('PaperMono_custom_rear_label');labelMaterial=label?.material;originalLabelMap=labelMaterial?.map;}

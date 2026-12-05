@@ -30,7 +30,7 @@ async function press(x,y){
 try {
   await page.goto(`${base}/catalog/product/m5stack-paper-s3/`);
   await page.locator('#viewer[data-viewer-state=ready]').waitFor({timeout:20000});
-  assert.equal(await page.getByRole('heading', {name:'Virtual Paper S3 (concept)'}).count(), 1);
+  assert.equal(await page.getByRole('heading', {name:'Paper S3 (concept)'}).count(), 1);
   await page.getByRole('button',{name:'Design my own',exact:true}).click();
   await page.locator('#shell-color').fill('#617e74');
   assert.equal(await page.locator('#viewer').getAttribute('data-shell-color'),'#617e74');

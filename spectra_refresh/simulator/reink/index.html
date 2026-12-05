@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>Reink Case C3 for iPhone 17 — Catalog by apov</title>
+<!-- 字体不阻塞页面：连不上 Google Fonts 时先用系统字体 -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&display=swap"></noscript>
+<style>
+  /* 版式照 apov.sg/catalog 的产品页：左边产品图（这里换成实时模拟），右边名称、价格、说明和规格 */
+  :root {
+    --ink: #171717; --muted: #70706c; --line: #e7e7e3; --photo: #fafafa;
+    --soft: #f3f5f5; --pill: #aeb7bd; --focus: #526449;
+    --font: "Inter Variable", Inter, -apple-system, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { background: #fff; }
+  body { margin: 0; color: var(--ink); background: #fff; font: 16px/1.5 var(--font); -webkit-font-smoothing: antialiased; font-synthesis: none; }
+  ::selection { background: #e4ebdc; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; }
+  button:focus-visible, a:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
+
+  .toolbar { max-width: 1536px; margin: auto; display: flex; justify-content: space-between; align-items: center; padding: 26px 48px; }
+  .brand { font-size: 22px; font-weight: 450; letter-spacing: -.8px; white-space: nowrap; }
+  .brand strong { color: #000; font-weight: 700; }
+  .brand span { color: #777; font-weight: 400; }
+  .actions { display: flex; align-items: center; gap: 12px; }
+  .language-switch { display: inline-grid; grid-template-columns: 24px 8px 44px; align-items: center; column-gap: 4px; font-size: 12px; line-height: 18px; color: var(--muted); text-align: center; white-space: nowrap; }
+  .language-switch button { padding: 0; }
+  .language-switch button[aria-pressed="true"] { font-weight: 700; color: var(--ink); }
+  .language-switch button:hover { color: var(--ink); }
+  .close-button { min-height: 44px; min-width: 44px; font-size: 20px; display: inline-grid; place-items: center; }
+
+  .product-layout { max-width: 1320px; margin: 35px auto 75px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 90px; padding: 0 48px; }
+
+  /* 左栏：手机壳 + 实时模拟的屏幕 */
+  .gallery { min-width: 0; align-self: start; display: flex; flex-direction: column; gap: 18px; }
+  .gallery-photo { width: 100%; min-height: 420px; display: flex; align-items: center; justify-content: center; background: var(--photo); padding: 28px 0; }
+  .device { position: relative; width: min(340px, 62%); aspect-ratio: var(--case-aspect, .625); }
+  .device img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; user-select: none; }
+  /* 屏幕画在壳的下面，透过透明窗口露出来；四周多铺一点，避免缩放时窗口边上露缝 */
+  .device canvas { position: absolute; display: block; image-rendering: auto; background: #d6dad4; }
+
+  .transport { display: grid; gap: 6px; }
+  .line { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .phase { font-size: 14px; font-weight: 600; }
+  .clock { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .bar { position: relative; height: 8px; border-radius: 3px; overflow: hidden; display: flex; }
+  .bar i { display: block; height: 100%; }
+  .bar .head { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); }
+  .legend { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 11px; color: var(--muted); }
+  .legend span::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 2px; background: var(--c); margin-right: 4px; }
+  .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .pill-dark { min-height: 38px; padding: 9px 18px; border-radius: 24px; background: var(--ink); color: #fff; font-size: 12px; }
+  .pill-dark:hover { background: #353535; }
+  .seg { display: inline-flex; flex-wrap: wrap; gap: 6px; }
+  .seg button { min-height: 38px; padding: 8px 13px; border: 1px solid transparent; border-radius: 24px; font-size: 12px; }
+  .seg button:hover { background: var(--soft); }
+  .seg button[aria-pressed="true"] { border-color: var(--pill); background: var(--soft); }
+  .seg[hidden] { display: none; }
+
+  .thumbs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+  .thumbs button { padding: 0; border: 2px solid transparent; border-radius: 6px; overflow: hidden; aspect-ratio: 552 / 768; background: var(--photo); }
+  .thumbs button img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .thumbs button[aria-pressed="true"] { border-color: var(--ink); }
+  .thumbs .add { border: 1.5px dashed #c8ced2; color: var(--muted); font-size: 22px; display: grid; place-items: center; }
+  .thumbs .add:hover { color: var(--ink); border-color: var(--ink); }
+  .note { font-size: 12px; line-height: 1.65; color: var(--muted); margin: 0; }
+  .credit { margin-top: -8px; min-height: 20px; }
+  .credit a { text-decoration: underline; text-underline-offset: 3px; }
+
+  /* 右栏：和目录里的产品详情一样 */
+  .product-info { align-self: start; position: sticky; top: 24px; padding: 20px 0; max-width: 420px; }
+  .product-info h1 { font-size: 30px; font-weight: 650; letter-spacing: -.8px; line-height: 1.2; margin: 0 0 12px; }
+  .maker-byline { font-size: 14px; color: var(--muted); }
+  .maker-byline:hover { color: var(--ink); }
+  .price-label { font-size: 20px; margin: 22px 0; }
+  .detail-description { font-size: 15px; line-height: 1.7; margin: 25px 0 30px; }
+  .primary-button { display: flex; justify-content: center; align-items: center; gap: 10px; width: 100%; min-height: 50px; padding: 14px 20px; background: var(--ink); color: #fff; border-radius: 30px; font-size: 14px; margin-top: 28px; }
+  .primary-button:hover { background: #333; }
+  .product-specs { margin: 54px 0 0; padding-top: 25px; border-top: 1px solid var(--line); }
+  .product-specs h2 { font-size: 20px; font-weight: 450; letter-spacing: -.5px; margin: 0 0 24px; }
+  .specs { margin: 0; }
+  .specs > div { display: grid; grid-template-columns: 110px 1fr; gap: 20px; padding: 0 0 19px; font-size: 13px; line-height: 1.6; }
+  .specs dt { color: var(--muted); }
+  .specs dd { margin: 0; }
+  .specs small { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
+  .site-footer { max-width: 1536px; margin: 0 auto; padding: 25px 48px; display: flex; justify-content: space-between; font-size: 10px; color: var(--muted); }
+
+  @media (max-width: 1279px) {
+    .toolbar, .site-footer { padding-inline: 32px; }
+    .product-layout { padding-inline: 32px; gap: 45px; }
+    .gallery-photo { min-height: 320px; }
+  }
+  @media (max-width: 700px) {
+    .toolbar { padding: 18px 16px 8px 22px; }
+    .brand { font-size: 20px; }
+    .actions { gap: 4px; }
+    .product-layout { grid-template-columns: 1fr; margin: 20px auto 35px; padding-inline: 22px; gap: 30px; }
+    .gallery-photo { min-height: 240px; padding: 20px 0; }
+    .device { width: min(300px, 70%); }
+    .thumbs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .product-info { position: static; padding: 0; max-width: none; }
+    .product-info h1 { font-size: 27px; }
+    .detail-description { margin: 20px 0; }
+    .product-specs { margin: 42px 0 0; padding-top: 24px; }
+    .specs > div { grid-template-columns: 100px 1fr; }
+    .site-footer { padding-inline: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<header class="toolbar">
+  <a class="brand" href="https://apov.sg/catalog/"><strong>Catalog</strong> <span>by apov</span></a>
+  <div class="actions">
+    <div class="language-switch" role="group" aria-label="Language" data-zh-aria-label="语言">
+      <button type="button" lang="zh-CN" data-language="zh-CN" aria-pressed="false">中文</button><span aria-hidden="true">/</span><button type="button" lang="en" data-language="en" aria-pressed="true">English</button>
+    </div>
+    <a class="close-button" href="https://apov.sg/catalog/" aria-label="Back to catalog" data-zh-aria-label="返回目录">✕</a>
+  </div>
+</header>
+
+<main class="product-layout">
+  <section class="gallery" aria-label="Refresh simulator" data-zh-aria-label="刷新模拟器">
+    <div class="gallery-photo">
+      <div class="device" id="device">
+        <canvas id="screen" aria-label="Simulated e-paper screen" data-zh-aria-label="模拟的电子纸屏幕"></canvas>
+        <img id="case" alt="Reink Case C3 with a retro camera design, rear view" data-zh-alt="复古相机造型的 Reink Case C3 背面">
+      </div>
+    </div>
+
+    <p class="note credit" id="credit"></p>
+
+    <div class="transport">
+      <div class="line"><span class="phase" id="phase">Idle</span><span class="clock" id="clock"></span></div>
+      <div class="bar" id="bar"><span class="head" id="head"></span></div>
+      <div class="legend" id="legend"></div>
+    </div>
+
+    <div class="controls">
+      <button class="pill-dark" id="replay" type="button" data-zh="重播刷新">Replay refresh</button>
+      <div class="seg" id="devices" role="group" aria-label="Case model" data-zh-aria-label="机型" hidden></div>
+    </div>
+
+    <div class="thumbs" id="thumbs">
+      <button class="add" id="add" type="button" title="Upload your own image" aria-label="Upload your own image" data-zh-title="上传你自己的图片" data-zh-aria-label="上传你自己的图片">+</button>
+    </div>
+    <input type="file" id="file" accept="image/*" hidden>
+
+    <p class="note" data-zh="点一张图，看它在手机壳上刷新出来。图片按屏幕的四种颜色（黑、白、红、黄）抖动；闪刷的节奏是估算的，还没有用这块屏的实拍视频校准。展示的是 iPhone 17 Pro 款。照片来自 Unsplash，壁纸来自 Reink Studio。">Pick an image to watch it refresh on the case. Images are dithered to the screen's four colors (black, white, red and yellow); the flashing refresh timing is an estimate, not yet calibrated against footage of this panel. Shown on the iPhone 17 Pro case. Photos are from Unsplash; wallpapers are from Reink Studio.</p>
+  </section>
+
+  <section class="product-info">
+    <h1>Reink Case C3 for iPhone 17</h1>
+    <a class="maker-byline" href="https://reinkstone.com/" target="_blank" rel="noopener noreferrer">Reink</a>
+    <p class="price-label">US$59.99</p>
+    <p class="detail-description" data-zh="适配 iPhone 17 的四色电子纸手机壳，可展示照片和艺术作品。通过 Reink 应用与 NFC 更新画面；无需电池或充电，断电后仍可保留图像。">An iPhone 17 case with a four-color e-paper screen for photos and artwork. Update the display through the Reink app over NFC; the case needs no battery or charging, and the image stays visible without power.</p>
+    <a class="primary-button" href="https://reinkstone.com/products/reink-case-c3-for-iphone-17-series?variant=45552316022983" target="_blank" rel="noopener noreferrer"><span data-zh="前往 Reink 查看">View on Reink</span><span aria-hidden="true">↗</span></a>
+    <section class="product-specs" aria-labelledby="specs-title">
+      <h2 id="specs-title" data-zh="规格参数">Specs</h2>
+      <dl class="specs">
+        <div><dt data-zh="屏幕尺寸">Screen size</dt><dd data-zh="3.98 英寸">3.98 inches</dd></div>
+        <div><dt data-zh="发布年份">Release year</dt><dd><span>2025</span><small data-zh="年份依据官方商品及应用记录，具体上市日期尚未核实">Year confirmed by official listing and app history; exact launch date unverified</small></dd></div>
+        <div><dt data-zh="适配手机">Compatible phone</dt><dd>iPhone 17</dd></div>
+        <div><dt data-zh="屏幕">Display</dt><dd data-zh="3.98 英寸四色电子纸">3.98-inch four-color e-paper</dd></div>
+        <div><dt data-zh="显示颜色">Colors</dt><dd data-zh="黑、白、红、黄">Black, white, red and yellow</dd></div>
+        <div><dt data-zh="分辨率">Resolution</dt><dd data-zh="552 × 768 像素; 238 PPI">552 × 768 pixels; 238 PPI</dd></div>
+        <div><dt data-zh="连接方式">Connectivity</dt><dd>NFC</dd></div>
+        <div><dt data-zh="供电">Power</dt><dd data-zh="通过手机 NFC 供电，无需电池或充电">Powered by the phone via NFC; no battery or charging</dd></div>
+        <div><dt data-zh="材质">Materials</dt><dd data-zh="TPU 外壳与钢化玻璃背板">TPU shell and tempered-glass back</dd></div>
+        <div><dt data-zh="软件">Software</dt><dd data-zh="Reink iOS 应用">Reink app for iOS</dd></div>
+      </dl>
+    </section>
+  </section>
+</main>
+<footer class="site-footer"><span>© 2026 Catalog by apov</span><a href="https://apov.sg/catalog/" data-zh="全部产品">All products</a></footer>
+
+<script src="devices.js"></script>
+<script src="engine.js"></script>
+<script src="reink.js"></script>
+</body>
+</html>
